@@ -12,7 +12,7 @@ import ch.rmy.android.framework.viewmodel.BaseViewModel
 import ch.rmy.android.framework.viewmodel.ViewModelEvent
 
 @Composable
-inline fun <D, VS, reified VM : BaseViewModel<D, VS>> bindViewModel(
+inline fun <D : Any, VS : Any, reified VM : BaseViewModel<D, VS>> bindViewModel(
     initData: D,
     key: String? = null,
 ): Pair<VM, VS?> {
@@ -29,7 +29,7 @@ inline fun <D, VS, reified VM : BaseViewModel<D, VS>> bindViewModel(
 }
 
 @Composable
-inline fun <VS, reified VM : BaseViewModel<Unit, VS>> bindViewModel(): Pair<VM, VS?> =
+inline fun <VS : Any, reified VM : BaseViewModel<Unit, VS>> bindViewModel(): Pair<VM, VS?> =
     bindViewModel<Unit, VS, VM>(Unit)
 
 @Composable
