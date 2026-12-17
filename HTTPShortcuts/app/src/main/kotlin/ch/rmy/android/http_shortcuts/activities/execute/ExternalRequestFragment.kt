@@ -12,6 +12,7 @@ import ch.rmy.android.framework.utils.FilePickerUtil
 import ch.rmy.android.http_shortcuts.R
 import ch.rmy.android.http_shortcuts.icons.EditImageContract
 import ch.rmy.android.http_shortcuts.utils.BarcodeScannerContract
+import ch.rmy.android.http_shortcuts.utils.SpeechRecognitionContract
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -49,6 +50,15 @@ class ExternalRequestFragment : Fragment() {
             },
         )
     }
+    private val recognizeSpeech = registerForActivityResult(SpeechRecognitionContract) { result ->
+        returnResult(
+            if (result != null) {
+                ExternalResult.SpeechRecognized(result)
+            } else {
+                ExternalResult.Cancelled
+            },
+        )
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -60,6 +70,9 @@ class ExternalRequestFragment : Fragment() {
                     is ExternalRequest.OpenCamera -> openCamera.launch()
                     is ExternalRequest.CropImage -> cropImage.launch(EditImageContract.Input(request.imageUri, request.compressFormat))
                     is ExternalRequest.ScanBarcode -> scanBarcode.launch()
+                    is ExternalRequest.RecognizeSpeech -> recognizeSpeech.launch(
+                        SpeechRecognitionContract.Input(language = request.language, prompt = request.prompt),
+                    )
                     null -> error("Request was not set")
                 }
             }

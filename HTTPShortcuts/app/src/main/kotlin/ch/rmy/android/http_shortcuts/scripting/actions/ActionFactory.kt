@@ -37,6 +37,7 @@ import ch.rmy.android.http_shortcuts.scripting.actions.types.PromptNumberActionT
 import ch.rmy.android.http_shortcuts.scripting.actions.types.PromptNumberSliderActionType
 import ch.rmy.android.http_shortcuts.scripting.actions.types.PromptPasswordActionType
 import ch.rmy.android.http_shortcuts.scripting.actions.types.PromptTimeActionType
+import ch.rmy.android.http_shortcuts.scripting.actions.types.RecognizeSpeechActionType
 import ch.rmy.android.http_shortcuts.scripting.actions.types.RenameShortcutActionType
 import ch.rmy.android.http_shortcuts.scripting.actions.types.ScanBarcodeActionType
 import ch.rmy.android.http_shortcuts.scripting.actions.types.SelectionActionType
@@ -107,6 +108,7 @@ constructor(
     promptNumberSliderActionType: PromptNumberSliderActionType,
     promptPasswordActionType: PromptPasswordActionType,
     promptTimeActionType: PromptTimeActionType,
+    recognizeSpeechActionType: RecognizeSpeechActionType,
     renameShortcutActionType: RenameShortcutActionType,
     scanBarcodeActionType: ScanBarcodeActionType,
     selectionActionType: SelectionActionType,
@@ -182,6 +184,7 @@ constructor(
             promptNumberSliderActionType,
             promptPasswordActionType,
             promptTimeActionType,
+            recognizeSpeechActionType,
             renameShortcutActionType,
             scanBarcodeActionType,
             selectionActionType,

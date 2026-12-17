@@ -919,6 +919,10 @@
     <string name="action_type_scan_barcode_title">Scan Barcode</string>
     <!-- Shortcut Action Description: Scan Barcode (e.g. QR Code) -->
     <string name="action_type_scan_barcode_description">Requires the \“QR Droid\”, \“Barcode Scanner\” or \“Binary Eye\” app to be installed</string>
+    <!-- Shortcut Action Title: Recognize Speech (i.e., let the user speak and convert it into text) -->
+    <string name="action_type_recognize_speech_title">Recognize Speech</string>
+    <!-- Shortcut Action Description: Recognize Speech -->
+    <string name="action_type_recognize_speech_description">Uses the speech recognition service installed on the device</string>
     <!-- Shortcut Action Title: Change Shortcut Name -->
     <string name="action_type_rename_shortcut_title">Rename Shortcut</string>
     <!-- Shortcut Action Title: Change Shortcut Icon -->
@@ -1301,6 +1305,8 @@
     </plurals>
     <!-- Error: Shown when the text-to-speech action fails to speak a piece of text -->
     <string name="error_tts_failed">Failed to speak text</string>
+    <!-- Error: Shown when the recognizeSpeech function is used but no speech recognition app is installed -->
+    <string name="error_speech_recognition_not_available">No speech recognition service is available on this device</string>
     <!-- Label: Option shown in Code Snippet Picker when inserting an action that targets a shortcut, allows to target the current shortcut -->
     <string name="label_insert_action_code_for_current_shortcut">Current Shortcut</string>
     <!-- Placeholder: Shown as placeholder/hint in scripting editor to prompt user to enter some code -->
