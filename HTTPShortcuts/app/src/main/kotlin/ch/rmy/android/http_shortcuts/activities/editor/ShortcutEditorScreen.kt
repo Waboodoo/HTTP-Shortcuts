@@ -89,6 +89,7 @@ fun ShortcutEditorScreen(
             onShortcutNameChanged = viewModel::onShortcutNameChanged,
             onShortcutDescriptionChanged = viewModel::onShortcutDescriptionChanged,
             onShortcutIconClicked = viewModel::onIconClicked,
+            onShortcutIconLongClicked = viewModel::onShortcutIconLongClicked,
             onBasicRequestButtonClicked = viewModel::onBasicRequestSettingsButtonClicked,
             onHeadersButtonClicked = viewModel::onHeadersButtonClicked,
             onRequestBodyButtonClicked = viewModel::onRequestBodyButtonClicked,
@@ -106,9 +107,11 @@ fun ShortcutEditorScreen(
         dialogState = state?.dialogState,
         onDiscardConfirmed = viewModel::onDiscardDialogConfirmed,
         onIconSelected = viewModel::onShortcutIconChanged,
+        onIconColorSelected = viewModel::onIconColorSelected,
         onMaterialDesignIconOptionSelected = viewModel::onMaterialDesignIconOptionSelected,
         onCustomIconOptionSelected = viewModel::onCustomIconOptionSelected,
         onFaviconOptionSelected = viewModel::onFetchFaviconOptionSelected,
+        onRecolorSelected = viewModel::onRecolorSelected,
         onDismiss = viewModel::onDismissDialog,
     )
 

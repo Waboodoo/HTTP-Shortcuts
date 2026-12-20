@@ -586,13 +586,61 @@ constructor(
     fun onIconClicked() = runAction {
         skipIfBusy()
         logInfo("Icon clicked")
+        showIconDialog()
+    }
+
+    private fun showIconDialog() = runAction {
         updateDialogState(
             ShortcutEditorDialogState.PickIcon(
                 currentIcon = viewState.shortcutIcon as? ShortcutIcon.BuiltInIcon,
                 suggestionBase = viewState.shortcutName,
                 includeFaviconOption = isAcceptableHttpUrl(shortcut.url),
+                includeChangeColorOption = viewState.shortcutIcon.isUsableAsSilhouette,
             ),
         )
+    }
+
+    fun onShortcutIconLongClicked() = runAction {
+        skipIfBusy()
+        logInfo("Icon long clicked")
+        if (!viewState.shortcutIcon.isUsableAsSilhouette) {
+            showIconDialog()
+            return@runAction
+        }
+        updateDialogState(
+            ShortcutEditorDialogState.PickIconColor(
+                currentIcon = viewState.shortcutIcon,
+            ),
+        )
+    }
+
+    fun onIconColorSelected(color: Int) = runAction {
+        val newIcon = when (val currentIcon = viewState.shortcutIcon) {
+            is ShortcutIcon.BuiltInIcon -> currentIcon.withTint(color)
+            is ShortcutIcon.CustomIcon -> currentIcon.withTint(color)
+            else -> currentIcon
+        }
+        updateViewState {
+            copy(
+                dialogState = null,
+                shortcutIcon = newIcon,
+            )
+        }
+        withProgressTracking {
+            temporaryShortcutRepository.setIcon(newIcon)
+        }
+    }
+
+    fun onRecolorSelected() = runAction {
+        skipIfBusy()
+        logInfo("Change icon color clicked")
+        if (viewState.shortcutIcon.isUsableAsSilhouette) {
+            updateDialogState(
+                ShortcutEditorDialogState.PickIconColor(
+                    currentIcon = viewState.shortcutIcon,
+                ),
+            )
+        }
     }
 
     fun onFetchFaviconOptionSelected() = runAction {

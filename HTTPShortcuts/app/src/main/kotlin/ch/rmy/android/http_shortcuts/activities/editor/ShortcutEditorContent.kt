@@ -1,6 +1,7 @@
 package ch.rmy.android.http_shortcuts.activities.editor
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -61,6 +62,7 @@ fun ShortcutEditorContent(
     onShortcutNameChanged: (String) -> Unit,
     onShortcutDescriptionChanged: (String) -> Unit,
     onShortcutIconClicked: () -> Unit,
+    onShortcutIconLongClicked: () -> Unit,
     onBasicRequestButtonClicked: () -> Unit,
     onHeadersButtonClicked: () -> Unit,
     onRequestBodyButtonClicked: () -> Unit,
@@ -99,11 +101,12 @@ fun ShortcutEditorContent(
                         contentDescription = stringResource(R.string.change_icon),
                         modifier = Modifier
                             .alpha(if (iconLoading) 0.7f else 1f)
-                            .clickable(
+                            .combinedClickable(
                                 enabled = !iconLoading,
                                 interactionSource = remember { MutableInteractionSource() },
                                 indication = ripple(bounded = false),
                                 onClick = onShortcutIconClicked,
+                                onLongClick = onShortcutIconLongClicked,
                             ),
                     )
                     if (iconLoading) {

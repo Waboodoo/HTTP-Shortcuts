@@ -60,6 +60,7 @@ fun IconPickerDialog(
     onCustomIconOptionSelected: () -> Unit,
     onIconSelected: (ShortcutIcon) -> Unit,
     onFaviconOptionSelected: (() -> Unit)? = null,
+    onRecolorSelected: (() -> Unit)? = null,
     onDismissRequested: () -> Unit,
 ) {
     var state by rememberSaveable {
@@ -130,6 +131,7 @@ fun IconPickerDialog(
                 onMaterialDesignIconOptionSelected = onMaterialDesignIconOptionSelected,
                 onCustomIconOptionSelected = onCustomIconOptionSelected,
                 onFaviconOptionSelected = onFaviconOptionSelected,
+                onRecolorSelected = onRecolorSelected,
                 onDismissRequested = onDismissRequested,
             )
         }
@@ -143,12 +145,25 @@ private fun OptionsDialog(
     onMaterialDesignIconOptionSelected: () -> Unit,
     onCustomIconOptionSelected: () -> Unit,
     onFaviconOptionSelected: (() -> Unit)? = null,
+    onRecolorSelected: (() -> Unit)? = null,
     onDismissRequested: () -> Unit,
 ) {
     SelectDialog(
         title = title,
         onDismissRequest = onDismissRequested,
     ) { horizontalPadding ->
+        if (onRecolorSelected != null) {
+            SelectDialogEntry(
+                horizontalPadding = horizontalPadding,
+                label = stringResource(R.string.label_change_color),
+                onClick = onRecolorSelected,
+            )
+            HorizontalDivider(
+                modifier = Modifier
+                    .padding(horizontal = horizontalPadding)
+                    .padding(vertical = Spacing.MEDIUM),
+            )
+        }
         SelectDialogEntry(
             horizontalPadding = horizontalPadding,
             label = stringResource(R.string.choose_icon),

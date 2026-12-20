@@ -57,4 +57,6 @@
     <string name="label_shortcut_as_file_share_target">Allow receiving files from share dialogue</string>
     <string name="dialog_title_select_icon_background_color">Icon Background Colour</string>
     <string name="category_vertical_alignment_center">Centre</string>
+    <!-- Option in "Change Icon" dialog, allows user to select a different color for the current icon -->
+    <string name="label_change_color">Change Colour</string>
 </resources>

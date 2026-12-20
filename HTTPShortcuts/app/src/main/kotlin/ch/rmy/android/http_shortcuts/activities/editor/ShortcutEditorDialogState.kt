@@ -13,6 +13,12 @@ sealed class ShortcutEditorDialogState {
         val currentIcon: ShortcutIcon.BuiltInIcon?,
         val suggestionBase: String?,
         val includeFaviconOption: Boolean,
+        val includeChangeColorOption: Boolean,
+    ) : ShortcutEditorDialogState()
+
+    @Stable
+    data class PickIconColor(
+        val currentIcon: ShortcutIcon,
     ) : ShortcutEditorDialogState()
 
     @Stable

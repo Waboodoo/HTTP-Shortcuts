@@ -160,6 +160,8 @@
     <string name="title_choose_icon">Choose Built-In Icon</string>
     <!-- Title of window for managing and selecting custom icons -->
     <string name="title_custom_icons">Custom Icons</string>
+    <!-- Option in "Change Icon" dialog, allows user to select a different color for the current icon -->
+    <string name="label_change_color">Change Color</string>
     <!-- Title of dialog to edit a parameter on a shortcut -->
     <string name="title_post_param_edit">Edit Parameter</string>
     <!-- Title of dialog to edit a file parameter on a shortcut -->
