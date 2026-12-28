@@ -24,6 +24,16 @@ constructor(
             else -> error("Unexpected result")
         }
 
+    suspend fun recognizeSpeech(language: String?, prompt: String?): String? =
+        when (val result = getResult(ExternalRequest.RecognizeSpeech(language, prompt))) {
+            is ExternalResult.SpeechRecognized -> result.text
+            is ExternalResult.AppNotAvailable -> userError {
+                getString(R.string.error_speech_recognition_not_available)
+            }
+            is ExternalResult.Cancelled -> null
+            else -> error("Unexpected result")
+        }
+
     suspend fun openCamera(): List<Uri> =
         when (val result = getResult(ExternalRequest.OpenCamera)) {
             is ExternalResult.Files -> result.fileUris

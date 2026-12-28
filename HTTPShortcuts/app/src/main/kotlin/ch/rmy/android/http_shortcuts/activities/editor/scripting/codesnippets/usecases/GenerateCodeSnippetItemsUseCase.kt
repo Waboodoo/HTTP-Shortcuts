@@ -318,6 +318,14 @@ constructor(
                         insertText("scanBarcode()")
                     }
                 }
+                item(
+                    R.string.action_type_recognize_speech_title,
+                    description = R.string.action_type_recognize_speech_description,
+                    docRef = "recognize-speech",
+                    keywords = setOf("voice", "speech", "dictate", "microphone", "listen", "transcribe", "stt"),
+                ) {
+                    insertText("recognizeSpeech()")
+                }
             }
             section(R.string.dialog_code_snippet_modify_shortcuts, R.drawable.outline_edit_24) {
                 item(

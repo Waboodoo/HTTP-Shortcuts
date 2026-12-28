@@ -495,6 +495,33 @@ const code = scanBarcode();
 
 The scanning itself is done by an external app, specifically either [QR Droid](https://play.google.com/store/apps/details?id=la.droid.qr), [Barcode Scanner](https://play.google.com/store/apps/details?id=com.google.zxing.client.android) or [Binary Eye](https://play.google.com/store/apps/details?id=de.markusfisch.android.binaryeye), which means you need to have that app installed for this function to work. This also means that the HTTP Shortcuts app itself will not need access to your camera directly.
 
+<a id="recognize-speech"></a>
+### recognizeSpeech
+
+The `recognizeSpeech` function lets you speak a phrase and returns what was said as a string. If the recognition is canceled or nothing was understood, `null` is returned instead.
+
+```js
+const text = recognizeSpeech();
+```
+
+Optionally, you can pass a language identifier as the first argument and a prompt to display as the second argument. Note that it is up to the speech recognition service whether the prompt is actually shown.
+
+```js
+const text = recognizeSpeech('en-US', 'Say something');
+```
+
+A typical use case is to put this into the "Run before Execution" code block and store the result in a variable, which can then be used in the request, e.g. in its body. Combined with a home screen shortcut, this lets you tap a single icon, say something, and have it sent to a server.
+
+```js
+const text = recognizeSpeech();
+if (text === null) {
+  abort();
+}
+setVariable('spokenText', text);
+```
+
+The recognition itself is done by the speech recognition service installed on your device (by default usually the one from Google, but you can also use an alternative, e.g. an offline open-source one, if it supports Android's standard speech recognition intent). This also means that the HTTP Shortcuts app itself does not need access to your microphone.
+
 <a id="modify-shortcuts"></a>
 ## Modify Shortcuts
 
